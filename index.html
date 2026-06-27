@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RJ Bullion — Pure Wealth, Refined.</title>
+<meta name="description" content="Trusted bullion partner delivering premium precious metals with transparency, competitive pricing and exceptional customer service." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f4f5f7;--bg-soft:#eef0f3;--surface:#ffffff;
+  --platinum:#c9cdd4;--silver:#b8bcc4;--silver-soft:#d4d8de;
+  --text:#14181f;--text-soft:#3a3f48;--text-muted:#767c87;
+  --accent:#b8976a;--accent-soft:#d4be9a;--accent-deep:#9c7d50;
+  --line:rgba(20,24,31,0.07);--line-2:rgba(20,24,31,0.12);
+  --glass:rgba(255,255,255,0.55);--glass-2:rgba(255,255,255,0.72);--glass-border:rgba(255,255,255,0.65);
+  --shadow-sm:0 4px 18px -4px rgba(20,24,31,0.10);
+  --shadow-md:0 18px 50px -22px rgba(20,24,31,0.18);
+  --shadow-lg:0 30px 70px -30px rgba(20,24,31,0.22);
+  --ease-quiet:cubic-bezier(.22,1,.36,1);
+  --ease-precise:cubic-bezier(.4,0,.2,1);
+  --ease-emphasis:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;font-weight:400}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit}
+input,textarea{font-family:inherit}
+ul,ol{list-style:none}
+::selection{background:rgba(184,151,106,0.22);color:#14181f}
+
+.scroll-progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent-soft),var(--accent),var(--accent-deep));z-index:9999;transition:width .08s linear}
+
+.cursor-glow{position:fixed;width:480px;height:480px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(184,151,106,0.10) 0%,rgba(212,190,154,0.05) 35%,transparent 70%);transform:translate(-50%,-50%);transition:opacity .4s ease;mix-blend-mode:multiply;opacity:0}
+body.cursor-active .cursor-glow{opacity:1}
+
+.preloader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s ease}
+.preloader.done{opacity:0;visibility:hidden}
+.preloader-mark{display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+.preloader-ring{width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(20,24,31,0.10);border-top-color:var(--accent);animation:prelspin .9s linear infinite}
+@keyframes prelspin{to{transform:rotate(360deg)}}
+.preloader-text{font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:0.3em;color:var(--text);font-weight:500}
+.preloader-text span{opacity:0;animation:prelfade .6s ease forwards}
+@keyframes prelfade{to{opacity:1}}
+
+.nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1.25rem 2rem;transition:background .4s var(--ease-quiet),padding .4s var(--ease-quiet),box-shadow .4s var(--ease-quiet)}
+.nav.scrolled{background:rgba(244,245,247,0.78);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);padding:.85rem 2rem;border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;letter-spacing:.06em;display:flex;align-items:center;gap:.6rem;color:var(--text)}
+.nav-logo-mark{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 0deg,#d4be9a,#b8976a,#9c7d50,#b8976a,#d4be9a);position:relative;box-shadow:0 4px 12px -4px rgba(184,151,106,.5)}
+.nav-logo-mark::after{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--bg)}
+.nav-logo-mark::before{content:'';position:absolute;inset:8px;border-radius:50%;background:conic-gradient(from 180deg,#d4be9a,#b8976a,#9c7d50,#b8976a,#d4be9a);z-index:1}
+.nav-logo b{font-weight:600}
+.nav-logo small{font-family:'Manrope',sans-serif;font-size:.55rem;letter-spacing:.4em;color:var(--text-muted);text-transform:uppercase;display:block;line-height:1;margin-top:2px;font-weight:500}
+.nav-links{display:flex;gap:2.5rem;align-items:center}
+.nav-links a{font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--text-soft);position:relative;padding:.4rem 0;transition:color .3s var(--ease-precise)}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--accent);transition:width .4s var(--ease-quiet)}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:.7rem 1.4rem;background:var(--text);color:#fff;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;border-radius:100px;transition:transform .3s var(--ease-quiet),background .3s var(--ease-quiet),box-shadow .3s var(--ease-quiet)}
+.nav-cta:hover{transform:translateY(-2px);background:var(--accent-deep);box-shadow:0 10px 25px -10px rgba(184,151,106,.6)}
+.nav-toggle{display:none;width:42px;height:42px;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.nav-toggle span{width:22px;height:1.5px;background:var(--text);transition:transform .35s var(--ease-quiet),opacity .25s var(--ease-quiet)}
+.nav-toggle.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:999;background:rgba(244,245,247,.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;visibility:hidden;transition:opacity .4s var(--ease-quiet),visibility .4s var(--ease-quiet)}
+.mobile-menu.open{opacity:1;visibility:visible}
+.mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--text);font-weight:500}
+.mobile-menu a:hover{color:var(--accent-deep)}
+
+section{position:relative;padding:7rem 2rem;z-index:2}
+.container{max-width:1400px;margin:0 auto;position:relative}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:9rem;padding-bottom:5rem;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;z-index:0}
+#particles{position:absolute;inset:0;width:100%;height:100%}
+.hero-rays{position:absolute;inset:0;overflow:hidden}
+.hero-rays::before,.hero-rays::after{content:'';position:absolute;width:140%;height:80%;top:-20%;left:-20%;background:radial-gradient(ellipse at center,rgba(212,190,154,.18) 0%,transparent 50%);animation:rayDrift 24s ease-in-out infinite;filter:blur(20px)}
+.hero-rays::after{background:radial-gradient(ellipse at center,rgba(184,184,196,.18) 0%,transparent 55%);animation-duration:32s;animation-delay:-8s;top:auto;bottom:-20%;left:auto;right:-20%}
+@keyframes rayDrift{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(5%,3%) rotate(8deg)}}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.hero-blob.b1{width:500px;height:500px;top:-100px;left:-100px;background:radial-gradient(circle,rgba(212,190,154,.5),transparent 70%);animation:blobFloat1 18s ease-in-out infinite}
+.hero-blob.b2{width:600px;height:600px;bottom:-150px;right:-150px;background:radial-gradient(circle,rgba(200,205,215,.45),transparent 70%);animation:blobFloat2 22s ease-in-out infinite}
+.hero-blob.b3{width:300px;height:300px;top:40%;right:30%;background:radial-gradient(circle,rgba(212,190,154,.25),transparent 70%);animation:blobFloat1 16s ease-in-out infinite reverse}
+@keyframes blobFloat1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.1)}}
+@keyframes blobFloat2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,-40px) scale(1.15)}}
+.metallic-lines{position:absolute;inset:0;overflow:hidden;opacity:.5}
+.metallic-lines svg{width:100%;height:100%}
+.metallic-lines path{fill:none;stroke:url(#ml-grad);stroke-width:.5;opacity:.4}
+
+.hero-inner{position:relative;z-index:5;max-width:1400px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;font-weight:500;color:var(--accent-deep);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--glass-border);padding:.6rem 1.1rem;border-radius:100px;margin-bottom:2rem}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(184,151,106,.18);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(184,151,106,.4)}50%{box-shadow:0 0 0 8px rgba(184,151,106,0)}}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.04;font-weight:500;letter-spacing:-.01em;color:var(--text);margin-bottom:1.8rem}
+.hero-title em{font-style:italic;color:var(--accent-deep);font-weight:500}
+.hero-sub{font-size:1.06rem;color:var(--text-soft);max-width:520px;line-height:1.7;margin-bottom:2.8rem}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn{position:relative;padding:1.05rem 2.1rem;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;border-radius:100px;transition:transform .3s var(--ease-quiet),box-shadow .3s var(--ease-quiet),background .3s var(--ease-quiet),color .3s var(--ease-quiet);display:inline-flex;align-items:center;gap:.7rem;overflow:hidden;will-change:transform}
+.btn-primary{background:linear-gradient(135deg,#d4be9a 0%,#b8976a 50%,#9c7d50 100%);color:#fff;box-shadow:0 14px 32px -12px rgba(184,151,106,.5),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);transition:transform .8s var(--ease-quiet)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 40px -12px rgba(184,151,106,.65),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-primary:hover::before{transform:translateX(100%)}
+.btn-ghost{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--glass-border);color:var(--text)}
+.btn-ghost:hover{transform:translateY(-3px);background:var(--glass-2);box-shadow:var(--shadow-md)}
+.btn .arrow{display:inline-block;transition:transform .3s var(--ease-quiet)}
+.btn:hover .arrow{transform:translateX(4px)}
+.hero-trust{display:flex;gap:2.5rem;flex-wrap:wrap}
+.hero-trust-item{display:flex;flex-direction:column;gap:.2rem}
+.hero-trust-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--text);line-height:1}
+.hero-trust-num em{color:var(--accent-deep);font-style:normal}
+.hero-trust-label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);font-weight:500}
+
+.hero-visual{position:relative;height:560px}
+.hero-visual-main{position:absolute;inset:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(244,245,247,.4));border:1px solid var(--glass-border);animation:visualFloat 7s ease-in-out infinite}
+@keyframes visualFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hero-visual-main img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:contrast(1.05) saturate(.85)}
+.hero-visual-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,245,247,0) 40%,rgba(244,245,247,.6) 100%);pointer-events:none}
+.hero-rings{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:140%;height:140%;pointer-events:none;z-index:-1}
+.hero-ring{position:absolute;top:50%;left:50%;border-radius:50%;border:1px solid rgba(184,151,106,.25);transform:translate(-50%,-50%)}
+.hero-ring.r1{width:60%;height:60%;animation:ringSpin 30s linear infinite}
+.hero-ring.r2{width:80%;height:80%;border-color:rgba(200,205,215,.3);animation:ringSpin 45s linear infinite reverse}
+.hero-ring.r3{width:100%;height:100%;border-color:rgba(184,151,106,.15);animation:ringSpin 60s linear infinite}
+@keyframes ringSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-card-float{position:absolute;background:var(--glass-2);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--glass-border);border-radius:14px;padding:1rem 1.3rem;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:.9rem;z-index:3}
+.hero-card-float.c1{top:8%;left:-8%;animation:cardFloat1 6s ease-in-out infinite}
+.hero-card-float.c2{bottom:10%;right:-6%;animation:cardFloat2 7s ease-in-out infinite}
+@keyframes cardFloat1{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes cardFloat2{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
+.hero-card-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#d4be9a,#9c7d50);color:#fff;flex-shrink:0}
+.hero-card-icon svg{width:18px;height:18px}
+.hero-card-info small{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);font-weight:500}
+.hero-card-info b{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--text)}
+
+.hero-anim{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease-emphasis),transform 1s var(--ease-emphasis)}
+.hero-anim.is-in{opacity:1;transform:none}
+.hero-anim.d1{transition-delay:.1s}.hero-anim.d2{transition-delay:.3s}.hero-anim.d3{transition-delay:.5s}.hero-anim.d4{transition-delay:.7s}.hero-anim.d5{transition-delay:.9s}
+
+.scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--text-muted);z-index:5}
+.scroll-indicator-line{width:1px;height:36px;background:linear-gradient(180deg,transparent,var(--text-muted));position:relative;overflow:hidden}
+.scroll-indicator-line::after{content:'';position:absolute;top:-36px;left:0;width:100%;height:36px;background:linear-gradient(180deg,transparent,var(--accent-deep));animation:scrollLine 2s ease-in-out infinite}
+@keyframes scrollLine{0%{top:-36px}100%{top:36px}}
+
+.sec-header{display:flex;flex-direction:column;margin-bottom:4rem;max-width:720px}
+.sec-header.center{margin-left:auto;margin-right:auto;text-align:center;align-items:center}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--accent-deep);margin-bottom:1.5rem}
+.sec-eyebrow::before{content:'';width:30px;height:1px;background:var(--accent)}
+.sec-header.center .sec-eyebrow::before{display:none}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4.5vw,3.6rem);line-height:1.1;font-weight:500;letter-spacing:-.01em;color:var(--text);margin-bottom:1.2rem}
+.sec-title em{font-style:italic;color:var(--accent-deep)}
+.sec-sub{font-size:1rem;color:var(--text-soft);line-height:1.7;max-width:560px}
+.sec-header.center .sec-sub{margin-left:auto;margin-right:auto}
+
+.about{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-soft) 100%);position:relative}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-visual{position:relative;height:600px}
+.about-img-wrap{position:absolute;top:0;left:0;width:80%;height:85%;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.about-img-wrap img{width:100%;height:100%;object-fit:cover;animation:imgFloat 8s ease-in-out infinite}
+@keyframes imgFloat{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.about-img-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(184,151,106,.08),rgba(200,205,215,.12));pointer-events:none}
+.about-rings{position:absolute;bottom:0;right:0;width:50%;height:60%;pointer-events:none}
+.about-rings svg{width:100%;height:100%;animation:ringSpin 40s linear infinite}
+.about-badge{position:absolute;bottom:8%;left:0;background:var(--glass-2);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--glass-border);border-radius:14px;padding:1.2rem 1.5rem;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:1rem;z-index:3;animation:cardFloat1 5s ease-in-out infinite}
+.about-badge-ring{width:48px;height:48px;border-radius:50%;background:conic-gradient(from 0deg,#d4be9a,#b8976a,#9c7d50,#b8976a,#d4be9a);display:flex;align-items:center;justify-content:center;position:relative}
+.about-badge-ring::after{content:'';position:absolute;inset:3px;border-radius:50%;background:#fff}
+.about-badge-ring span{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.1rem;color:var(--accent-deep)}
+.about-badge-info small{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);display:block}
+.about-badge-info b{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--text);line-height:1.2}
+.about-content p{color:var(--text-soft);margin-bottom:1.6rem;font-size:1.02rem;line-height:1.75}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin:2.2rem 0 2.6rem}
+.about-feature{display:flex;gap:.9rem;align-items:flex-start}
+.about-feature-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,rgba(212,190,154,.25),rgba(184,151,106,.1));border:1px solid rgba(184,151,106,.18);display:flex;align-items:center;justify-content:center;color:var(--accent-deep);flex-shrink:0;transition:transform .4s var(--ease-quiet)}
+.about-feature:hover .about-feature-icon{transform:translateY(-3px) rotate(-6deg)}
+.about-feature-icon svg{width:20px;height:20px}
+.about-feature-text b{display:block;font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:.2rem}
+.about-feature-text span{font-size:.85rem;color:var(--text-muted);line-height:1.5}
+
+.products{position:relative;background:var(--bg-soft)}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8rem}
+.product-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:2rem 1.6rem;overflow:hidden;transition:transform .5s var(--ease-quiet),box-shadow .5s var(--ease-quiet),border-color .5s var(--ease-quiet);cursor:pointer}
+.product-card::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(120deg,transparent,rgba(212,190,154,.35),transparent);transform:skewX(-20deg);transition:left .9s var(--ease-quiet);pointer-events:none}
+.product-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-lg);border-color:rgba(184,151,106,.25)}
+.product-card:hover::before{left:130%}
+.product-img{width:100%;height:200px;border-radius:12px;overflow:hidden;margin-bottom:1.5rem;position:relative;background:linear-gradient(135deg,#eef0f3,#d4d8de)}
+.product-img img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform .8s var(--ease-quiet)}
+.product-card:hover .product-img img{transform:scale(1.08)}
+.product-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(20,24,31,.04));pointer-events:none}
+.product-tag{position:absolute;top:1rem;right:1rem;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--accent-deep);background:var(--glass-2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--glass-border);padding:.4rem .75rem;border-radius:100px;z-index:2}
+.product-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--text);margin-bottom:.4rem}
+.product-desc{font-size:.86rem;color:var(--text-muted);line-height:1.55;margin-bottom:1.3rem}
+.product-meta{display:flex;align-items:center;justify-content:space-between;padding-top:1.2rem;border-top:1px solid var(--line)}
+.product-price{display:flex;flex-direction:column}
+.product-price small{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted)}
+.product-price b{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--text)}
+.product-link{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--accent-deep);display:inline-flex;align-items:center;gap:.4rem;transition:gap .3s var(--ease-quiet)}
+.product-link:hover{gap:.7rem}
+
+.why{background:linear-gradient(180deg,var(--bg-soft) 0%,var(--bg) 100%);position:relative}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.why-card{position:relative;background:var(--glass-2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:18px;padding:2.4rem 2rem;transition:transform .5s var(--ease-quiet),box-shadow .5s var(--ease-quiet);overflow:hidden}
+.why-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(184,151,106,.5),transparent);transform:translateX(-100%);transition:transform .8s var(--ease-quiet)}
+.why-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.why-card:hover::before{transform:translateX(100%)}
+.why-icon{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,rgba(212,190,154,.25),rgba(184,151,106,.1));border:1px solid rgba(184,151,106,.18);display:flex;align-items:center;justify-content:center;color:var(--accent-deep);margin-bottom:1.6rem;transition:transform .5s var(--ease-quiet),background .4s var(--ease-quiet)}
+.why-card:hover .why-icon{transform:translateY(-4px) rotate(-8deg);background:linear-gradient(135deg,rgba(212,190,154,.4),rgba(184,151,106,.18))}
+.why-icon svg{width:28px;height:28px}
+.why-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--text);margin-bottom:.6rem}
+.why-desc{font-size:.9rem;color:var(--text-soft);line-height:1.65}
+.why-num{position:absolute;top:1.5rem;right:1.8rem;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--text-muted);opacity:.5}
+
+.market{background:var(--bg);position:relative}
+.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.market-card{position:relative;background:var(--glass-2);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--glass-border);border-radius:20px;padding:2.2rem 2rem;overflow:hidden;transition:transform .5s var(--ease-quiet),box-shadow .5s var(--ease-quiet)}
+.market-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+.market-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.6}
+.market-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.8rem}
+.market-asset{display:flex;align-items:center;gap:.9rem}
+.market-asset-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#d4be9a,#9c7d50);color:#fff;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.1rem}
+.market-asset-icon.silver{background:linear-gradient(135deg,#e2e5ea,#9aa0aa)}
+.market-asset-info small{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--text-muted);display:block}
+.market-asset-info b{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--text)}
+.market-status{display:flex;align-items:center;gap:.4rem;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--text-muted)}
+.market-status .dot{width:7px;height:7px;border-radius:50%;background:#5cb285;position:relative}
+.market-status .dot::after{content:'';position:absolute;inset:-3px;border-radius:50%;background:rgba(92,178,133,.3);animation:pulse 2s ease-in-out infinite}
+.market-price{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:600;color:var(--text);line-height:1;margin-bottom:.4rem;letter-spacing:-.01em}
+.market-price .currency{font-size:1.2rem;color:var(--text-muted);vertical-align:top;margin-right:.2rem;font-weight:400}
+.market-change{display:flex;align-items:center;gap:.4rem;font-size:.88rem;font-weight:600;margin-bottom:1.5rem}
+.market-change.up{color:#3d9970}
+.market-change.down{color:#c44545}
+.market-change svg{width:14px;height:14px}
+.market-spark{width:100%;height:50px;margin-top:.5rem}
+.market-spark path{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.market-card.silver-card .market-spark path{stroke:#8c93a0}
+.market-trend-card{background:linear-gradient(135deg,rgba(184,151,106,.08),rgba(212,190,154,.04));border:1px solid rgba(184,151,106,.18)}
+.market-trend-card .market-asset-icon{background:linear-gradient(135deg,#2a2f38,#14181f);color:#fff}
+.trend-bars{display:flex;align-items:flex-end;gap:.5rem;height:80px;margin-top:1rem}
+.trend-bar{flex:1;background:linear-gradient(180deg,var(--accent),var(--accent-soft));border-radius:3px 3px 0 0;opacity:.85;transition:opacity .3s var(--ease-quiet),transform .3s var(--ease-quiet)}
+.trend-bar:hover{opacity:1;transform:scaleY(1.05)}
+.trend-labels{display:flex;gap:.5rem;margin-top:.5rem}
+.trend-labels span{flex:1;text-align:center;font-size:.62rem;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase}
+
+.testimonials{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-soft) 100%);position:relative}
+.testi-wrap{position:relative;overflow:hidden;border-radius:24px}
+.testi-track{display:flex;transition:transform .8s var(--ease-quiet)}
+.testi-card{flex:0 0 33.333%;padding:0 .8rem}
+.testi-inner{background:var(--glass-2);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--glass-border);border-radius:18px;padding:2.4rem 2rem;height:100%;transition:transform .4s var(--ease-quiet),box-shadow .4s var(--ease-quiet);position:relative}
+.testi-inner:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.testi-quote{position:absolute;top:1.5rem;right:1.8rem;font-family:'Cormorant Garamond',serif;font-size:4rem;line-height:1;color:var(--accent-soft);opacity:.45;transition:transform .5s var(--ease-quiet)}
+.testi-inner:hover .testi-quote{transform:rotate(8deg) scale(1.08)}
+.testi-stars{display:flex;gap:.2rem;margin-bottom:1.2rem}
+.testi-star{width:18px;height:18px;color:var(--accent);opacity:0;transform:scale(.5) rotate(-30deg);transition:opacity .4s var(--ease-quiet),transform .4s var(--ease-quiet)}
+.testi-inner.is-in .testi-star{opacity:1;transform:none}
+.testi-inner.is-in .testi-star:nth-child(1){transition-delay:.1s}
+.testi-inner.is-in .testi-star:nth-child(2){transition-delay:.2s}
+.testi-inner.is-in .testi-star:nth-child(3){transition-delay:.3s}
+.testi-inner.is-in .testi-star:nth-child(4){transition-delay:.4s}
+.testi-inner.is-in .testi-star:nth-child(5){transition-delay:.5s}
+.testi-text{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;line-height:1.55;color:var(--text);margin-bottom:1.6rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:.9rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.testi-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#d4be9a,#9c7d50);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.1rem;flex-shrink:0}
+.testi-author-info b{display:block;font-size:.92rem;font-weight:600;color:var(--text);margin-bottom:.1rem}
+.testi-author-info small{font-size:.75rem;color:var(--text-muted);letter-spacing:.05em}
+.testi-nav{display:flex;justify-content:center;align-items:center;gap:1.5rem;margin-top:3rem}
+.testi-btn{width:46px;height:46px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--text-soft);transition:background .3s var(--ease-quiet),color .3s var(--ease-quiet),transform .3s var(--ease-quiet),box-shadow .3s var(--ease-quiet)}
+.testi-btn:hover{background:var(--text);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.testi-btn svg{width:16px;height:16px}
+.testi-dots{display:flex;gap:.5rem}
+.testi-dot{width:8px;height:8px;border-radius:50%;background:var(--line-2);transition:width .4s var(--ease-quiet),background .3s var(--ease-quiet);cursor:pointer}
+.testi-dot.active{width:28px;border-radius:4px;background:var(--accent)}
+
+.cta{padding:6rem 2rem}
+.cta-inner{position:relative;max-width:1200px;margin:0 auto;background:linear-gradient(135deg,rgba(212,190,154,.18),rgba(184,151,106,.08));border:1px solid rgba(184,151,106,.2);border-radius:32px;padding:5rem 3rem;overflow:hidden;text-align:center}
+.cta-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cta-bg::before,.cta-bg::after{content:'';position:absolute;border-radius:50%;filter:blur(80px)}
+.cta-bg::before{width:400px;height:400px;top:-150px;left:-100px;background:radial-gradient(circle,rgba(212,190,154,.4),transparent 70%);animation:blobFloat1 14s ease-in-out infinite}
+.cta-bg::after{width:500px;height:500px;bottom:-200px;right:-150px;background:radial-gradient(circle,rgba(200,205,215,.4),transparent 70%);animation:blobFloat2 18s ease-in-out infinite}
+.cta-particles{position:absolute;inset:0;pointer-events:none}
+.cta-content{position:relative;z-index:2}
+.cta-eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--accent-deep);margin-bottom:1.5rem}
+.cta-eyebrow::before,.cta-eyebrow::after{content:'';width:24px;height:1px;background:var(--accent)}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:500;line-height:1.1;color:var(--text);margin-bottom:1.2rem;letter-spacing:-.01em}
+.cta-title em{font-style:italic;color:var(--accent-deep)}
+.cta-sub{font-size:1.05rem;color:var(--text-soft);max-width:560px;margin:0 auto 2.5rem;line-height:1.7}
+.cta-btn-wrap{display:inline-flex;position:relative}
+.cta-btn-wrap::before{content:'';position:absolute;inset:-6px;border-radius:100px;background:linear-gradient(135deg,rgba(184,151,106,.4),rgba(212,190,154,.2));filter:blur(12px);opacity:0;transition:opacity .4s var(--ease-quiet);z-index:-1}
+.cta-btn-wrap:hover::before{opacity:1;animation:ctaGlow 2s ease-in-out infinite}
+@keyframes ctaGlow{0%,100%{opacity:.6}50%{opacity:1}}
+.cta-trust{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(184,151,106,.18)}
+.cta-trust-item{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--text-soft);font-weight:500}
+.cta-trust-item svg{width:18px;height:18px;color:var(--accent-deep)}
+
+.footer{background:var(--bg-soft);padding:5rem 2rem 2rem;border-top:1px solid var(--line);position:relative}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.4fr;gap:3rem;margin-bottom:3rem}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;letter-spacing:.06em;display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem;color:var(--text)}
+.footer-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--accent-deep);margin-bottom:1rem;font-weight:500}
+.footer-desc{font-size:.88rem;color:var(--text-muted);line-height:1.65;margin-bottom:1.6rem;max-width:280px}
+.footer-social{display:flex;gap:.7rem}
+.footer-social a{width:38px;height:38px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--text-soft);transition:background .3s var(--ease-quiet),color .3s var(--ease-quiet),transform .3s var(--ease-quiet),border-color .3s var(--ease-quiet)}
+.footer-social a:hover{background:var(--text);color:#fff;transform:translateY(-3px);border-color:var(--text)}
+.footer-social svg{width:16px;height:16px}
+.footer-col h4{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--text);margin-bottom:1.4rem}
+.footer-col ul li{margin-bottom:.7rem}
+.footer-col ul li a{font-size:.88rem;color:var(--text-muted);transition:color .3s var(--ease-quiet),padding-left .3s var(--ease-quiet);position:relative}
+.footer-col ul li a:hover{color:var(--accent-deep);padding-left:8px}
+.footer-newsletter p{font-size:.88rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.55}
+.footer-newsletter-form{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:100px;padding:.3rem;transition:border-color .3s var(--ease-quiet),box-shadow .3s var(--ease-quiet)}
+.footer-newsletter-form:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(184,151,106,.12)}
+.footer-newsletter-form input{flex:1;border:0;background:transparent;padding:.7rem 1rem;font-size:.85rem;color:var(--text);outline:none}
+.footer-newsletter-form input::placeholder{color:var(--text-muted)}
+.footer-newsletter-form button{width:40px;height:40px;border-radius:50%;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .3s var(--ease-quiet),transform .3s var(--ease-quiet);flex-shrink:0}
+.footer-newsletter-form button:hover{background:var(--accent-deep);transform:rotate(-45deg)}
+.footer-newsletter-form button svg{width:16px;height:16px}
+.footer-bottom{padding-top:2rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:.8rem;color:var(--text-muted)}
+.footer-bottom-links{display:flex;gap:1.8rem}
+.footer-bottom-links a{font-size:.78rem;color:var(--text-muted);letter-spacing:.05em;transition:color .3s var(--ease-quiet)}
+.footer-bottom-links a:hover{color:var(--accent-deep)}
+
+.back-top{position:fixed;bottom:2rem;right:2rem;width:50px;height:50px;border-radius:50%;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;z-index:900;opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .4s var(--ease-quiet),visibility .4s var(--ease-quiet),transform .4s var(--ease-quiet),background .3s var(--ease-quiet);box-shadow:var(--shadow-md)}
+.back-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.back-top:hover{background:var(--accent-deep);transform:translateY(-4px)}
+.back-top svg{width:18px;height:18px}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease-emphasis),transform 1s var(--ease-emphasis);will-change:opacity,transform}
+.reveal.is-in{opacity:1;transform:none}
+.reveal.from-left{transform:translateX(-40px)}
+.reveal.from-right{transform:translateX(40px)}
+.reveal.from-left.is-in,.reveal.from-right.is-in{transform:none}
+.reveal.zoom{transform:scale(.92)}
+.reveal.zoom.is-in{transform:none}
+.stagger > *{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease-emphasis),transform .8s var(--ease-emphasis)}
+.stagger.is-in > *{opacity:1;transform:none}
+.stagger.is-in > *:nth-child(1){transition-delay:0s}
+.stagger.is-in > *:nth-child(2){transition-delay:.1s}
+.stagger.is-in > *:nth-child(3){transition-delay:.2s}
+.stagger.is-in > *:nth-child(4){transition-delay:.3s}
+.stagger.is-in > *:nth-child(5){transition-delay:.4s}
+.stagger.is-in > *:nth-child(6){transition-delay:.5s}
+
+@media (max-width:1100px){
+  .hero-inner{grid-template-columns:1fr;gap:3rem}
+  .hero-visual{height:420px;max-width:500px;margin:0 auto}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .about-visual{height:480px;max-width:500px;margin:0 auto}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .market-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2.5rem}
+}
+@media (max-width:760px){
+  section{padding:5rem 1.5rem}
+  .nav{padding:1rem 1.5rem}
+  .nav.scrolled{padding:.8rem 1.5rem}
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+  .hero{padding-top:7rem}
+  .hero-trust{gap:1.5rem}
+  .hero-card-float.c1{left:0}
+  .hero-card-float.c2{right:0}
+  .products-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .testi-card{flex:0 0 100%}
+  .cta-inner{padding:3.5rem 1.5rem}
+  .footer-top{grid-template-columns:1fr;gap:2.5rem}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .cursor-glow{display:none}
+  .about-features{grid-template-columns:1fr}
+}
+@media (pointer:coarse){.cursor-glow{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;animation-iteration-count:1 !important}
+  .hero-anim{opacity:1;transform:none}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ml-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b8976a" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#d4be9a" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#9c7d50" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-mark">
+    <div class="preloader-ring"></div>
+    <div class="preloader-text"><span>R</span><span>J</span><span>&nbsp;</span><span>B</span><span>U</span><span>L</span><span>L</span><span>I</span><span>O</span><span>N</span></div>
+  </div>
+</div>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-mark"></span>
+      <span><b>RJ Bullion</b><small>Pure Wealth. Refined.</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#market">Market</a></li>
+      <li><a href="#testimonials">Clients</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Buy Bullion</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#products">Products</a>
+  <a href="#why">Why Us</a>
+  <a href="#market">Market</a>
+  <a href="#testimonials">Clients</a>
+  <a href="#cta" style="color:var(--accent-deep)">Buy Bullion</a>
+</div>
+
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <canvas id="particles"></canvas>
+    <div class="hero-rays"></div>
+    <div class="hero-blob b1"></div>
+    <div class="hero-blob b2"></div>
+    <div class="hero-blob b3"></div>
+    <div class="metallic-lines">
+      <svg viewBox="0 0 1200 800" preserveAspectRatio="none">
+        <path d="M0,200 Q300,150 600,250 T1200,200" />
+        <path d="M0,400 Q300,350 600,450 T1200,400" />
+        <path d="M0,600 Q300,550 600,650 T1200,600" />
+        <path d="M0,300 Q400,250 800,350 T1200,300" />
+        <path d="M0,500 Q400,450 800,550 T1200,500" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow hero-anim d1">Trusted Bullion Partner · Est. 2009</div>
+      <h1 class="hero-title hero-anim d2">Invest in Gold &amp; Silver<br>with <em>Confidence</em></h1>
+      <p class="hero-sub hero-anim d3">Trusted bullion partner delivering premium precious metals with transparency, competitive pricing and exceptional customer service — backed by fifteen years of disciplined stewardship.</p>
+      <div class="hero-ctas hero-anim d4">
+        <a href="#products" class="btn btn-primary magnetic">Buy Bullion <span class="arrow">→</span></a>
+        <a href="#cta" class="btn btn-ghost magnetic">Contact Us</a>
+      </div>
+      <div class="hero-trust hero-anim d5">
+        <div class="hero-trust-item"><div class="hero-trust-num"><em>15</em>+</div><div class="hero-trust-label">Years Trusted</div></div>
+        <div class="hero-trust-item"><div class="hero-trust-num"><em>$2.4</em>B</div><div class="hero-trust-label">Assets Delivered</div></div>
+        <div class="hero-trust-item"><div class="hero-trust-num"><em>12K</em>+</div><div class="hero-trust-label">Investors Served</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual hero-anim d3">
+      <div class="hero-rings">
+        <div class="hero-ring r1"></div>
+        <div class="hero-ring r2"></div>
+        <div class="hero-ring r3"></div>
+      </div>
+      <div class="hero-visual-main">
+        <img src="https://picsum.photos/seed/rj-bullion-gold-bars-stack/900/1100" alt="Premium gold bars" loading="eager" />
+        <div class="hero-visual-overlay"></div>
+      </div>
+      <div class="hero-card-float c1">
+        <div class="hero-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 7v10l8 5 8-5V7l-8-5z"/><path d="M12 22V12"/><path d="M4 7l8 5 8-5"/></svg></div>
+        <div class="hero-card-info"><small>Live Gold · oz</small><b>$2,384.50</b></div>
+      </div>
+      <div class="hero-card-float c2">
+        <div class="hero-card-icon" style="background:linear-gradient(135deg,#e2e5ea,#9aa0aa)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+        <div class="hero-card-info"><small>Client Rating</small><b>4.98 / 5.0</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-indicator-line"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal from-left">
+        <div class="about-img-wrap">
+          <img src="https://picsum.photos/seed/rj-bullion-vault-precious/800/1000" alt="RJ Bullion secure vault" loading="lazy" />
+          <div class="about-img-overlay"></div>
+        </div>
+        <div class="about-rings">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(184,151,106,0.3)" stroke-width="0.5" stroke-dasharray="2 4"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(200,205,215,0.4)" stroke-width="0.5"/>
+            <circle cx="100" cy="100" r="50" fill="none" stroke="rgba(184,151,106,0.4)" stroke-width="0.5" stroke-dasharray="1 3"/>
+            <circle cx="100" cy="100" r="30" fill="none" stroke="rgba(200,205,215,0.5)" stroke-width="0.5"/>
+          </svg>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-ring"><span>15</span></div>
+          <div class="about-badge-info"><small>Years of</small><b>Trusted Service</b></div>
+        </div>
+      </div>
+
+      <div class="about-content reveal from-right">
+        <div class="sec-eyebrow">About RJ Bullion</div>
+        <h2 class="sec-title">A quiet partner in <em>enduring</em> wealth.</h2>
+        <p>For over fifteen years, RJ Bullion has guided private clients, family offices and institutional investors through the disciplined acquisition of physical precious metals — a hedge against uncertainty, and a foundation for generational wealth.</p>
+        <p>Every transaction is conducted with the discretion, transparency and rigour expected of a private banking relationship. No speculative noise. No commissions disguised as advice. Simply authenticated metal, settled pricing, and delivery that arrives as promised.</p>
+
+        <div class="about-features stagger">
+          <div class="about-feature">
+            <div class="about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 7v6c0 5 4 9 9 10 5-1 9-5 9-10V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <div class="about-feature-text"><b>Trusted Since 2009</b><span>Fifteen years of unbroken client relationships.</span></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div>
+            <div class="about-feature-text"><b>Authentic Products</b><span>LBMA-certified refineries, fully assayed.</span></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 7H9.5a3.5 3.5 0 100 7H14a3.5 3.5 0 110 7H6"/></svg></div>
+            <div class="about-feature-text"><b>Transparent Pricing</b><span>Live spot + fixed premium. No hidden fees.</span></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+            <div class="about-feature-text"><b>Professional Consultation</b><span>Dedicated advisor for every client.</span></div>
+          </div>
+        </div>
+
+        <a href="#why" class="btn btn-ghost magnetic">Discover Our Practice <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="container">
+    <div class="sec-header center reveal">
+      <div class="sec-eyebrow">Our Collection</div>
+      <h2 class="sec-title">Curated <em>precious metals</em>, authenticated and delivered.</h2>
+      <p class="sec-sub">From sovereign mint coins to LBMA-certified bars, every product is sourced directly from approved refineries and offered at transparent, live-market pricing.</p>
+    </div>
+
+    <div class="products-grid stagger reveal">
+      <article class="product-card">
+        <div class="product-img">
+          <img src="https://picsum.photos/seed/rj-bullion-gold-bar-premium/600/500" alt="Gold bars" loading="lazy" />
+          <span class="product-tag">999.9 Fine</span>
+        </div>
+        <h3 class="product-title">Gold Bars</h3>
+        <p class="product-desc">LBMA-certified bars from PAMP, Valcambi and Credit Suisse — available from 1g to 1kg.</p>
+        <div class="product-meta">
+          <div class="product-price"><small>From</small><b>$78.40</b></div>
+          <a href="#cta" class="product-link">View <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="https://picsum.photos/seed/rj-bullion-silver-bar-stack/600/500" alt="Silver bars" loading="lazy" />
+          <span class="product-tag">999.0 Fine</span>
+        </div>
+        <h3 class="product-title">Silver Bars</h3>
+        <p class="product-desc">Investment-grade silver from recognized mints — 100oz and 1kg formats in stock.</p>
+        <div class="product-meta">
+          <div class="product-price"><small>From</small><b>$32.10</b></div>
+          <a href="#cta" class="product-link">View <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="https://picsum.photos/seed/rj-bullion-coin-sovereign/600/500" alt="Bullion coins" loading="lazy" />
+          <span class="product-tag">Sovereign</span>
+        </div>
+        <h3 class="product-title">Bullion Coins</h3>
+        <p class="product-desc">Krugerrand, Maple, Britannia, Eagle and Philharmonic — direct from sovereign mints.</p>
+        <div class="product-meta">
+          <div class="product-price"><small>From</small><b>$2,410</b></div>
+          <a href="#cta" class="product-link">View <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="https://picsum.photos/seed/rj-bullion-investment-portfolio/600/500" alt="Investment products" loading="lazy" />
+          <span class="product-tag">Portfolio</span>
+        </div>
+        <h3 class="product-title">Investment Products</h3>
+        <p class="product-desc">Structured allocations, vaulted storage and SIPs — managed with institutional discipline.</p>
+        <div class="product-meta">
+          <div class="product-price"><small>Custom</small><b>Tailored</b></div>
+          <a href="#cta" class="product-link">View <span>→</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="container">
+    <div class="sec-header center reveal">
+      <div class="sec-eyebrow">The RJ Standard</div>
+      <h2 class="sec-title">Six reasons discerning investors <em>choose RJ</em>.</h2>
+      <p class="sec-sub">Our practice is built on six foundational commitments — each one measurable, each one non-negotiable.</p>
+    </div>
+
+    <div class="why-grid stagger reveal">
+      <article class="why-card">
+        <span class="why-num">01</span>
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L3 7v6c0 5 4 9 9 10 5-1 9-5 9-10V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3 class="why-title">Trust</h3>
+        <p class="why-desc">Fifteen unbroken years of client relationships, regulated and audited annually. Your wealth is handled with the discretion of a private bank.</p>
+      </article>
+
+      <article class="why-card">
+        <span class="why-num">02</span>
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 7H9.5a3.5 3.5 0 100 7H14a3.5 3.5 0 110 7H6"/></svg></div>
+        <h3 class="why-title">Competitive Pricing</h3>
+        <p class="why-desc">Live spot plus a fixed, published premium. No spreads hidden in the small print, no surcharges at settlement.</p>
+      </article>
+
+      <article class="why-card">
+        <span class="why-num">03</span>
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div>
+        <h3 class="why-title">Purity Guaranteed</h3>
+        <p class="why-desc">Every bar and coin is LBMA-certified, serialised and assayed. Each shipment includes a certificate of authenticity.</p>
+      </article>
+
+      <article class="why-card">
+        <span class="why-num">04</span>
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <h3 class="why-title">Secure Transactions</h3>
+        <p class="why-desc">Bank-grade encryption, escrow options on large orders, and fully insured delivery. Your settlement is final and protected.</p>
+      </article>
+
+      <article class="why-card">
+        <span class="why-num">05</span>
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <h3 class="why-title">Fast Delivery</h3>
+        <p class="why-desc">Dispatched within 24 hours, fully insured and trackable. Vaulted storage also available across three jurisdictions.</p>
+      </article>
+
+      <article class="why-card">
+        <span class="why-num">06</span>
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg></div>
+        <h3 class="why-title">Expert Guidance</h3>
+        <p class="why-desc">A dedicated advisor for every client — for allocation strategy, portfolio review and market intelligence you can act on.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="market" id="market">
+  <div class="container">
+    <div class="sec-header center reveal">
+      <div class="sec-eyebrow">Live Market</div>
+      <h2 class="sec-title">Spot prices, <em>updated continuously</em>.</h2>
+      <p class="sec-sub">Transparent, real-time precious metal pricing — the same rates we settle on, with no hidden spread.</p>
+    </div>
+
+    <div class="market-grid stagger reveal">
+      <article class="market-card">
+        <div class="market-head">
+          <div class="market-asset">
+            <div class="market-asset-icon">Au</div>
+            <div class="market-asset-info"><small>Gold · XAU/USD</small><b>Per Ounce</b></div>
+          </div>
+          <div class="market-status"><span class="dot"></span> Live</div>
+        </div>
+        <div class="market-price" data-counter="2384.50" data-prefix="$"><span class="currency">$</span><span class="counter-num">2,384.50</span></div>
+        <div class="market-change up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> +18.40 (+0.78%) today</div>
+        <svg class="market-spark" viewBox="0 0 200 50" preserveAspectRatio="none">
+          <path d="M0,35 L20,32 L40,34 L60,28 L80,30 L100,22 L120,25 L140,18 L160,20 L180,12 L200,15" />
+        </svg>
+      </article>
+
+      <article class="market-card silver-card">
+        <div class="market-head">
+          <div class="market-asset">
+            <div class="market-asset-icon silver">Ag</div>
+            <div class="market-asset-info"><small>Silver · XAG/USD</small><b>Per Ounce</b></div>
+          </div>
+          <div class="market-status"><span class="dot"></span> Live</div>
+        </div>
+        <div class="market-price" data-counter="28.74" data-prefix="$"><span class="currency">$</span><span class="counter-num">28.74</span></div>
+        <div class="market-change up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> +0.32 (+1.13%) today</div>
+        <svg class="market-spark" viewBox="0 0 200 50" preserveAspectRatio="none">
+          <path d="M0,40 L20,38 L40,35 L60,38 L80,30 L100,32 L120,28 L140,22 L160,25 L180,18 L200,20" />
+        </svg>
+      </article>
+
+      <article class="market-card market-trend-card">
+        <div class="market-head">
+          <div class="market-asset">
+            <div class="market-asset-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+            <div class="market-asset-info"><small>Market Trend</small><b>30-Day Index</b></div>
+          </div>
+          <div class="market-status"><span class="dot"></span> Bullish</div>
+        </div>
+        <div class="market-price" data-counter="8.4" data-suffix="%"><span class="counter-num">8.4</span><span class="currency">%</span></div>
+        <div class="market-change up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> Precious metals composite gain</div>
+        <div class="trend-bars">
+          <div class="trend-bar" style="height:40%"></div>
+          <div class="trend-bar" style="height:55%"></div>
+          <div class="trend-bar" style="height:48%"></div>
+          <div class="trend-bar" style="height:65%"></div>
+          <div class="trend-bar" style="height:60%"></div>
+          <div class="trend-bar" style="height:75%"></div>
+          <div class="trend-bar" style="height:70%"></div>
+          <div class="trend-bar" style="height:85%"></div>
+          <div class="trend-bar" style="height:80%"></div>
+          <div class="trend-bar" style="height:92%"></div>
+        </div>
+        <div class="trend-labels"><span>W1</span><span>W2</span><span>W3</span><span>W4</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="sec-header center reveal">
+      <div class="sec-eyebrow">Client Voices</div>
+      <h2 class="sec-title">Trusted by investors who <em>value discretion</em>.</h2>
+      <p class="sec-sub">A selection of reflections from the private clients, family offices and institutions we are honoured to serve.</p>
+    </div>
+
+    <div class="testi-wrap reveal">
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-card"><div class="testi-inner">
+          <span class="testi-quote">&ldquo;</span>
+          <div class="testi-stars">
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="testi-text">RJ Bullion handled our family's gold allocation with the discretion and precision of a private bank. The pricing was transparent, the delivery insured, and the advice genuinely independent.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">A</div>
+            <div class="testi-author-info"><b>Jonathan Pierce</b><small>Family Office Principal, Geneva</small></div>
+          </div>
+        </div></div>
+
+        <div class="testi-card"><div class="testi-inner">
+          <span class="testi-quote">&ldquo;</span>
+          <div class="testi-stars">
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="testi-text">I've worked with three bullion dealers over the past decade. None matched RJ for settled pricing — what was quoted was what I paid, to the cent. The certificates arrived sealed and serialised.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">M</div>
+            <div class="testi-author-info"><b>Mariana Costa</b><small>Private Investor, Lisbon</small></div>
+          </div>
+        </div></div>
+
+        <div class="testi-card"><div class="testi-inner">
+          <span class="testi-quote">&ldquo;</span>
+          <div class="testi-stars">
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="testi-text">As a treasury advisor, I recommend precious metals to clients seeking stability. RJ is the only dealer I refer without hesitation — their assaying chain is impeccable, their settlement is fast.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">R</div>
+            <div class="testi-author-info"><b>Dr. Ravi Menon</b><small>Wealth Advisor, Singapore</small></div>
+          </div>
+        </div></div>
+
+        <div class="testi-card"><div class="testi-inner">
+          <span class="testi-quote">&ldquo;</span>
+          <div class="testi-stars">
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="testi-text">From the first call to the sealed delivery, the experience felt like working with a Swiss private bank. They listened before they advised — and the advice was sound.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">E</div>
+            <div class="testi-author-info"><b>Eleanor Whitmore</b><small>Retired Partner, Law Firm</small></div>
+          </div>
+        </div></div>
+
+        <div class="testi-card"><div class="testi-inner">
+          <span class="testi-quote">&ldquo;</span>
+          <div class="testi-stars">
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="testi-text">Our SIP allocation through RJ has compounded quietly for six years. The vaulted storage option gave us jurisdictional diversification we couldn't find elsewhere.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">H</div>
+            <div class="testi-author-info"><b>Hiroshi Tanaka</b><small>Chief Investment Officer, Osaka</small></div>
+          </div>
+        </div></div>
+
+        <div class="testi-card"><div class="testi-inner">
+          <span class="testi-quote">&ldquo;</span>
+          <div class="testi-stars">
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="testi-text">I compared four dealers before settling with RJ. The difference was the advisor — he asked about my goals before quoting a single price. That earned my trust, and my repeat business.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">S</div>
+            <div class="testi-author-info"><b>Sofia Albrecht</b><small>Entrepreneur, Munich</small></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="testi-nav">
+      <button class="testi-btn" id="testiPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="testi-dots" id="testiDots"></div>
+      <button class="testi-btn" id="testiNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="cta-inner">
+    <div class="cta-bg"></div>
+    <canvas class="cta-particles" id="ctaParticles"></canvas>
+    <div class="cta-content reveal">
+      <div class="cta-eyebrow">Begin Your Allocation</div>
+      <h2 class="cta-title">Start Your <em>Precious Metal</em> Investment Journey</h2>
+      <p class="cta-sub">Speak with a dedicated advisor, receive a tailored allocation proposal, and acquire authenticated bullion at transparent, live-market pricing.</p>
+      <div class="cta-btn-wrap">
+        <a href="#" class="btn btn-primary magnetic">Schedule a Consultation <span class="arrow">→</span></a>
+      </div>
+      <div class="cta-trust">
+        <div class="cta-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 7v6c0 5 4 9 9 10 5-1 9-5 9-10V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg> LBMA Certified</div>
+        <div class="cta-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Fully Insured</div>
+        <div class="cta-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg> No Hidden Fees</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="nav-logo-mark"></span>
+          <span>RJ Bullion</span>
+        </div>
+        <p class="footer-tagline">Pure Wealth. Refined.</p>
+        <p class="footer-desc">A trusted bullion partner delivering premium precious metals with transparency, competitive pricing and exceptional service since 2009.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#testimonials">Client Voices</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#products">Gold Bars</a></li>
+          <li><a href="#products">Silver Bars</a></li>
+          <li><a href="#products">Bullion Coins</a></li>
+          <li><a href="#products">Investment Plans</a></li>
+          <li><a href="#products">Vaulted Storage</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#market">Live Prices</a></li>
+          <li><a href="#cta">Buy Bullion</a></li>
+          <li><a href="#cta">Sell to Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Resources</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Stay Informed</h4>
+        <p>Weekly market briefings and exclusive insights from our advisory desk — delivered with discretion.</p>
+        <form class="footer-newsletter-form" onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('input').placeholder='Subscribed — thank you.'">
+          <input type="email" placeholder="Your email address" required />
+          <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 RJ Bullion. All rights reserved. LBMA-certified · Regulated · Insured.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Compliance</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<script>
+// ===== Preloader =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('done');
+    // Trigger hero animations
+    document.querySelectorAll('.hero-anim').forEach(el => el.classList.add('is-in'));
+  }, 600);
+});
+
+// Fallback if load takes too long
+setTimeout(() => {
+  document.getElementById('preloader').classList.add('done');
+  document.querySelectorAll('.hero-anim').forEach(el => el.classList.add('is-in'));
+}, 2500);
+
+// ===== Scroll progress =====
+const scrollProgress = document.getElementById('scrollProgress');
+const nav = document.getElementById('nav');
+const backTop = document.getElementById('backTop');
+
+function onScroll() {
+  const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  scrollProgress.style.width = pct + '%';
+  
+  if (scrollTop > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+  
+  if (scrollTop > 600) backTop.classList.add('show');
+  else backTop.classList.remove('show');
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+
+backTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ===== Mobile menu =====
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+navToggle.addEventListener('click', () => {
+  navToggle.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navToggle.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+// ===== Cursor glow =====
+const cursorGlow = document.getElementById('cursorGlow');
+const isTouch = window.matchMedia('(pointer:coarse)').matches;
+if (!isTouch) {
+  document.body.classList.add('cursor-active');
+  let mx = 0, my = 0, cx = 0, cy = 0;
+  window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cx += (mx - cx) * 0.12;
+    cy += (my - cy) * 0.12;
+    cursorGlow.style.left = cx + 'px';
+    cursorGlow.style.top = cy + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+}
+
+// ===== Mouse parallax on hero =====
+const heroVisual = document.querySelector('.hero-visual');
+const heroText = document.querySelector('.hero-text');
+if (heroVisual && !isTouch) {
+  window.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    heroVisual.style.transform = `translate(${x * 0.4}px, ${y * 0.4}px)`;
+    if (heroText) heroText.style.transform = `translate(${-x * 0.15}px, ${-y * 0.15}px)`;
+  });
+}
+
+// ===== Magnetic buttons =====
+document.querySelectorAll('.magnetic').forEach(btn => {
+  if (isTouch) return;
+  btn.addEventListener('mousemove', (e) => {
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    btn.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = '';
+  });
+});
+
+// ===== Intersection Observer for reveals =====
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-in');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal, .stagger').forEach(el => revealObserver.observe(el));
+
+// ===== Testimonials carousel =====
+const testiTrack = document.getElementById('testiTrack');
+const testiCards = testiTrack.querySelectorAll('.testi-card');
+const testiDots = document.getElementById('testiDots');
+const testiPrev = document.getElementById('testiPrev');
+const testiNext = document.getElementById('testiNext');
+let testiIndex = 0;
+let testiPerView = 3;
+let testiAutoTimer = null;
+
+function calcPerView() {
+  if (window.innerWidth < 760) return 1;
+  if (window.innerWidth < 1100) return 2;
+  return 3;
+}
+
+function buildDots() {
+  const totalGroups = Math.max(1, testiCards.length - testiPerView + 1);
+  testiDots.innerHTML = '';
+  for (let i = 0; i < totalGroups; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'testi-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    dot.addEventListener('click', () => { testiIndex = i; updateTesti(); resetAuto(); });
+    testiDots.appendChild(dot);
+  }
+}
+
+function updateTesti() {
+  const cardWidth = testiCards[0].getBoundingClientRect().width;
+  testiTrack.style.transform = `translateX(${-testiIndex * cardWidth}px)`;
+  testiDots.querySelectorAll('.testi-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === testiIndex);
+  });
+  // Trigger star animation on visible cards
+  testiCards.forEach((c, i) => {
+    const inner = c.querySelector('.testi-inner');
+    if (i >= testiIndex && i < testiIndex + testiPerView) {
+      inner.classList.remove('is-in');
+      void inner.offsetWidth;
+      inner.classList.add('is-in');
+    }
+  });
+}
+
+function nextTesti() {
+  const maxIndex = testiCards.length - testiPerView;
+  testiIndex = testiIndex >= maxIndex ? 0 : testiIndex + 1;
+  updateTesti();
+}
+function prevTesti() {
+  const maxIndex = testiCards.length - testiPerView;
+  testiIndex = testiIndex <= 0 ? maxIndex : testiIndex - 1;
+  updateTesti();
+}
+
+function resetAuto() {
+  if (testiAutoTimer) clearInterval(testiAutoTimer);
+  testiAutoTimer = setInterval(nextTesti, 5000);
+}
+
+testiNext.addEventListener('click', () => { nextTesti(); resetAuto(); });
+testiPrev.addEventListener('click', () => { prevTesti(); resetAuto(); });
+
+function initTesti() {
+  testiPerView = calcPerView();
+  testiIndex = 0;
+  buildDots();
+  updateTesti();
+  resetAuto();
+}
+initTesti();
+
+window.addEventListener('resize', () => {
+  const newPerView = calcPerView();
+  if (newPerView !== testiPerView) {
+    testiPerView = newPerView;
+    testiIndex = 0;
+    buildDots();
+    updateTesti();
+  } else {
+    updateTesti();
+  }
+});
+
+// Pause auto on hover
+testiTrack.addEventListener('mouseenter', () => { if (testiAutoTimer) clearInterval(testiAutoTimer); });
+testiTrack.addEventListener('mouseleave', resetAuto);
+
+// ===== Animated counters =====
+function animateCounter(el) {
+  const target = parseFloat(el.dataset.counter);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const start = performance.now();
+  const numEl = el.querySelector('.counter-num');
+  
+  function formatNum(n) {
+    if (target >= 1000) return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (target >= 100) return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return n.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+  
+  function step(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = target * eased;
+    numEl.textContent = formatNum(current);
+    if (progress < 1) requestAnimationFrame(step);
+    else numEl.textContent = formatNum(target);
+  }
+  requestAnimationFrame(step);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounter(entry.target);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+
+document.querySelectorAll('[data-counter]').forEach(el => counterObserver.observe(el));
+
+// ===== Hero particle canvas =====
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let canvasW = 0, canvasH = 0;
+const prefersReduced = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvasW = canvas.offsetWidth;
+  canvasH = canvas.offsetHeight;
+  canvas.width = canvasW * dpr;
+  canvas.height = canvasH * dpr;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.scale(dpr, dpr);
+}
+
+function initParticles() {
+  const count = Math.min(120, Math.floor((canvasW * canvasH) / 12000));
+  particles = [];
+  for (let i = 0; i < count; i++) {
+    const isGold = Math.random() > 0.45;
+    particles.push({
+      x: Math.random() * canvasW,
+      y: Math.random() * canvasH,
+      r: Math.max(0.5, Math.random() * 2.5 + 0.5),
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25 - 0.05,
+      a: Math.random() * 0.5 + 0.2,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.02 + 0.005,
+      color: isGold ? '184,151,106' : '200,205,215'
+    });
+  }
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvasW, canvasH);
+  
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.phase += p.speed;
+    
+    if (p.x < -20) p.x = canvasW + 20;
+    if (p.x > canvasW + 20) p.x = -20;
+    if (p.y < -20) p.y = canvasH + 20;
+    if (p.y > canvasH + 20) p.y = -20;
+    
+    const flicker = 0.6 + Math.sin(p.phase) * 0.4;
+    const alpha = p.a * flicker;
+    
+    // Glow
+    const r = Math.max(0.5, p.r);
+    const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 4);
+    grad.addColorStop(0, `rgba(${p.color},${alpha})`);
+    grad.addColorStop(0.4, `rgba(${p.color},${alpha * 0.4})`);
+    grad.addColorStop(1, `rgba(${p.color},0)`);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r * 4, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Core
+    ctx.fillStyle = `rgba(${p.color},${alpha})`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  
+  // Connect close particles with thin lines
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 120) {
+        const alpha = (1 - dist / 120) * 0.08;
+        ctx.strokeStyle = `rgba(184,151,106,${alpha})`;
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animateParticles() {
+  drawParticles();
+  requestAnimationFrame(animateParticles);
+}
+
+if (!prefersReduced) {
+  resizeCanvas();
+  initParticles();
+  animateParticles();
+  
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      resizeCanvas();
+      initParticles();
+    }, 200);
+  });
+}
+
+// ===== CTA particles =====
+const ctaCanvas = document.getElementById('ctaParticles');
+const ctaCtx = ctaCanvas.getContext('2d');
+let ctaParticles = [];
+let ctaW = 0, ctaH = 0;
+
+function resizeCtaCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  ctaW = ctaCanvas.offsetWidth;
+  ctaH = ctaCanvas.offsetHeight;
+  ctaCanvas.width = ctaW * dpr;
+  ctaCanvas.height = ctaH * dpr;
+  ctaCtx.setTransform(1, 0, 0, 1, 0, 0);
+  ctaCtx.scale(dpr, dpr);
+}
+
+function initCtaParticles() {
+  const count = Math.min(40, Math.floor((ctaW * ctaH) / 15000));
+  ctaParticles = [];
+  for (let i = 0; i < count; i++) {
+    ctaParticles.push({
+      x: Math.random() * ctaW,
+      y: Math.random() * ctaH,
+      r: Math.max(0.5, Math.random() * 2 + 0.5),
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: -Math.random() * 0.3 - 0.05,
+      a: Math.random() * 0.4 + 0.15,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.02 + 0.005,
+      color: Math.random() > 0.5 ? '184,151,106' : '212,190,154'
+    });
+  }
+}
+
+function drawCtaParticles() {
+  ctaCtx.clearRect(0, 0, ctaW, ctaH);
+  ctaParticles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.phase += p.speed;
+    if (p.y < -10) { p.y = ctaH + 10; p.x = Math.random() * ctaW; }
+    if (p.x < -10) p.x = ctaW + 10;
+    if (p.x > ctaW + 10) p.x = -10;
+    
+    const flicker = 0.6 + Math.sin(p.phase) * 0.4;
+    const alpha = p.a * flicker;
+    const r = Math.max(0.5, p.r);
+    
+    const grad = ctaCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 4);
+    grad.addColorStop(0, `rgba(${p.color},${alpha})`);
+    grad.addColorStop(1, `rgba(${p.color},0)`);
+    ctaCtx.fillStyle = grad;
+    ctaCtx.beginPath();
+    ctaCtx.arc(p.x, p.y, r * 4, 0, Math.PI * 2);
+    ctaCtx.fill();
+    
+    ctaCtx.fillStyle = `rgba(${p.color},${alpha})`;
+    ctaCtx.beginPath();
+    ctaCtx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctaCtx.fill();
+  });
+  requestAnimationFrame(drawCtaParticles);
+}
+
+if (!prefersReduced) {
+  setTimeout(() => {
+    resizeCtaCanvas();
+    initCtaParticles();
+    drawCtaParticles();
+  }, 300);
+  
+  let ctaResizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(ctaResizeTimer);
+    ctaResizeTimer = setTimeout(() => {
+      resizeCtaCanvas();
+      initCtaParticles();
+    }, 200);
+  });
+}
+
+// ===== Smooth anchor scrolling =====
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const href = a.getAttribute('href');
+    if (href === '#' || href.length < 2) return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      const offset = 80;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+// ===== Trigger initial star animation on first visible testimonials =====
+setTimeout(() => {
+  testiCards.forEach((c, i) => {
+    if (i < testiPerView) {
+      c.querySelector('.testi-inner').classList.add('is-in');
+    }
+  });
+}, 1500);
+
+</script>
+</body>
+</html>
